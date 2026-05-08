@@ -26,6 +26,33 @@ Moreover, Isaac Lab can run locally or be distributed across the cloud, offering
 
 A detailed description of Isaac Lab can be found in our [arXiv paper](https://arxiv.org/abs/2511.04831).
 
+## OpenDuck Fork Workflow
+
+This checkout is managed as the OpenDuck IsaacLab base, not as a direct working copy of upstream `main`.
+Use the remotes as follows:
+
+- `origin`: `https://github.com/shanpenghui/IsaacLab.git`
+- `upstream`: `https://github.com/isaac-sim/IsaacLab.git`
+
+Keep OpenDuck training and migration work on a stable branch:
+
+```bash
+git switch duck/isaaclab-5.1-stable
+```
+
+When NVIDIA updates IsaacLab, fetch official changes into a temporary branch first:
+
+```bash
+git fetch upstream
+git switch duck/isaaclab-5.1-stable
+git switch -c tmp/update-upstream-YYYYMMDD
+git merge upstream/main
+```
+
+After resolving conflicts, validate Isaac Sim / IsaacLab startup and the OpenDuck task smoke tests before merging
+back into `duck/isaaclab-5.1-stable`. Do not train or edit OpenDuck tasks directly on `upstream/main` or a branch that
+tracks the official repository.
+
 ## Key Features
 
 Isaac Lab offers a comprehensive set of tools and environments designed to facilitate robot learning:
