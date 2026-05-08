@@ -104,6 +104,10 @@ from isaaclab_tasks.utils.hydra import hydra_task_config
 logger = logging.getLogger(__name__)
 
 # PLACEHOLDER: Extension template (do not remove this comment)
+try:
+    import open_duck_isaaclab.tasks  # noqa: F401
+except ModuleNotFoundError:
+    pass
 
 torch.backends.cuda.matmul.allow_tf32 = True
 torch.backends.cudnn.allow_tf32 = True
